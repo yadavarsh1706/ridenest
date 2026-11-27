@@ -1,0 +1,7 @@
+package com.rental.vehiclerental.repository;
+import com.rental.vehiclerental.entity.Vehicle; import org.springframework.data.jpa.repository.JpaRepository; import org.springframework.data.jpa.repository.Query; import org.springframework.data.repository.query.Param; import java.time.LocalDate; import java.util.List;
+public interface VehicleRepository extends JpaRepository<Vehicle,Long>{
+ List<Vehicle> findByOwnerIdOrderByIdDesc(Long ownerId); List<Vehicle> findByVerifiedTrueAndStatusIgnoreCase(String status);
+ @Query("select v from Vehicle v where v.verified=true and upper(v.status)='AVAILABLE' and (:type is null or :type='' or upper(v.type)=upper(:type)) and (:location is null or :location='' or lower(v.location) like lower(concat('%',:location,'%'))) and (:maxPrice is null or v.pricePerDay<=:maxPrice) and (:startDate is null or :endDate is null or not exists (select b.id from Booking b where b.vehicle=v and b.status in ('PENDING','CONFIRMED','ONGOING') and b.startDate<=:endDate and b.endDate>=:startDate)) and (:startDate is null or :endDate is null or not exists (select a.id from AvailabilityBlock a where a.vehicle=v and a.startDate<=:endDate and a.endDate>=:startDate)) order by v.averageRating desc")
+ List<Vehicle> search(@Param("type") String type,@Param("location") String location,@Param("maxPrice") Double maxPrice,@Param("startDate") LocalDate startDate,@Param("endDate") LocalDate endDate);
+}

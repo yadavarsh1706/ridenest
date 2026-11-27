@@ -1,0 +1,21 @@
+package com.rental.vehiclerental.entity;
+import jakarta.persistence.*; import java.time.LocalDateTime;
+@Entity @Table(name="users")
+public class User {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+ @Column(nullable=false,length=100) private String name;
+ @Column(nullable=false,unique=true,length=160) private String email;
+ @Column(nullable=false,length=100) private String passwordHash;
+ @Column(length=30) private String phone;
+ @Column(nullable=false,length=20) private String role="CUSTOMER";
+ @Column(nullable=false) private boolean enabled=true;
+ @Column(nullable=false) private LocalDateTime createdAt=LocalDateTime.now();
+ public Long getId(){return id;} public void setId(Long v){id=v;}
+ public String getName(){return name;} public void setName(String v){name=v;}
+ public String getEmail(){return email;} public void setEmail(String v){email=v;}
+ public String getPasswordHash(){return passwordHash;} public void setPasswordHash(String v){passwordHash=v;}
+ public String getPhone(){return phone;} public void setPhone(String v){phone=v;}
+ public String getRole(){return role;} public void setRole(String v){role=v;}
+ public boolean isEnabled(){return enabled;} public void setEnabled(boolean v){enabled=v;}
+ public LocalDateTime getCreatedAt(){return createdAt;} public void setCreatedAt(LocalDateTime v){createdAt=v;}
+}
